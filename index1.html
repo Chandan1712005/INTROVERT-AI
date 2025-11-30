@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Introvert AI - Futuristic Companion</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron&display=swap" rel="stylesheet">
+  <style>
+    /* Futuristic CSS Design */
+    body {
+      font-family: 'Orbitron', sans-serif; /* Sci-fi font */
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(135deg, #0a0a0a, #1a1a2e, #16213e);
+      color: #e0e0e0;
+      overflow-x: hidden;
+      animation: backgroundShift 10s ease-in-out infinite alternate;
+    }
+
+    @keyframes backgroundShift {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 100% 50%; }
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Landing Page */
+    #landing {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      text-align: center;
+      background: radial-gradient(circle, rgba(0, 255, 255, 0.1), transparent);
+      box-shadow: inset 0 0 100px rgba(0, 255, 255, 0.2);
+    }
+
+    #landing h1 {
+      font-size: 3rem;
+      color: #00ffff;
+      text-shadow: 0 0 20px #00ffff;
+      margin-bottom: 20px;
+    }
+
+    #landing p {
+      font-size: 1.2rem;
+      margin-bottom: 40px;
+    }
+
+    #start-app {
+      background: linear-gradient(45deg, #00ffff, #0080ff);
+      border: none;
+      padding: 15px 30px;
+      font-size: 1.2rem;
+      color: #000;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 0 20px rgba(0, 255, 255, 0.5);
+    }
+
+    #start-app:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 30px rgba(0, 255, 255, 0.8);
+    }
+
+    /* Main Interface - Row Layout */
+    #main-interface {
+      padding: 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: row; /* Changed to row */
+      align-items: flex-start;
+      gap: 20px;
+      justify-content: space-between;
+    }
+
+    /* Controls on Left */
+    .controls {
+      width: 200px; /* Fixed width for left side */
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: rgba(0, 0, 0, 0.5);
+      padding: 10px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0, 255, 255, 0.3);
+    }
+
+    .controls .button-group {
+      display: flex;
+      flex-direction: column; /* Buttons one below the other */
+      gap: 10px;
+      width: 100%;
+    }
+
+    .controls button {
+      background: linear-gradient(45deg, #ff0080, #8000ff);
+      border: none;
+      padding: 10px 20px;
+      color: #fff;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 0 10px rgba(255, 0, 128, 0.5);
+      width: 100%;
+    }
+
+    .controls button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 15px rgba(255, 0, 128, 0.8);
+    }
+
+    .mode-select {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-top: 20px;
+      width: 100%;
+    }
+
+    .mode-select label {
+      margin-bottom: 5px;
+    }
+
+    .mode-select select {
+      background: rgba(0, 0, 0, 0.7);
+      color: #e0e0e0;
+      border: 1px solid #00ffff;
+      padding: 5px;
+      border-radius: 5px;
+      width: 100%;
+    }
+
+    /* Robot Avatar in Center */
+    #robot-avatar {
+      width: 400px; /* Made bigger */
+      height: 400px; /* Made bigger */
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0, 0, 0, 0.8);
+      border-radius: 50%;
+      box-shadow: 0 0 30px rgba(0, 255, 255, 0.5);
+      position: relative;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .robot-body {
+      font-size: 120px; /* Scaled up */
+      color: #00ffff;
+      text-shadow: 0 0 20px #00ffff;
+    }
+
+    .robot-mouth {
+      width: 60px; /* Scaled up */
+      height: 24px; /* Scaled up */
+      background: #ff0080;
+      border-radius: 12px; /* Scaled up */
+      margin-top: 12px; /* Scaled up */
+      transition: height 0.1s ease;
+    }
+
+    .robot-mouth.speaking {
+      height: 36px; /* Scaled up */
+      animation: lipSync 0.2s ease-in-out infinite alternate;
+    }
+
+    @keyframes lipSync {
+      0% { height: 24px; } /* Adjusted */
+      100% { height: 48px; } /* Adjusted */
+    }
+
+    /* Chat Container on Right */
+    #chat-container {
+      flex: 1; /* Take remaining space */
+      background: rgba(0, 0, 0, 0.8);
+      border-radius: 15px;
+      padding: 20px;
+      box-shadow: 0 0 20px rgba(0, 255, 255, 0.3);
+      display: flex;
+      flex-direction: column;
+      height: 600px; /* Made bigger */
+      max-width: 600px; /* Limit width */
+    }
+
+    #chat-messages {
+      flex: 1;
+      overflow-y: auto;
+      margin-bottom: 20px;
+      padding: 10px;
+      background: rgba(0, 0, 0, 0.5);
+      border-radius: 10px;
+      border: 1px solid #00ffff;
+    }
+
+    .message {
+      margin-bottom: 10px;
+      padding: 10px;
+      border-radius: 10px;
+      max-width: 70%;
+    }
+
+    .message.user {
+      background: linear-gradient(45deg, #00ffff, #0080ff);
+      color: #000;
+      align-self: flex-end;
+      margin-left: auto;
+    }
+
+    .message.bot {
+      background: linear-gradient(45deg, #ff0080, #8000ff);
+      color: #fff;
+    }
+
+    .input-area {
+      display: flex;
+      align-items: center;
+    }
+
+    #user-input {
+      flex: 1;
+      padding: 10px;
+      border: 1px solid #00ffff;
+      border-radius: 20px;
+      background: rgba(0, 0, 0, 0.7);
+      color: #e0e0e0;
+      margin-right: 10px;
+    }
+
+    #send-btn, #voice-btn {
+      background: linear-gradient(45deg, #00ff80, #00ffff);
+      border: none;
+      padding: 10px 15px;
+      border-radius: 50%;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 0 10px rgba(0, 255, 128, 0.5);
+    }
+
+    #send-btn:hover, #voice-btn:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 15px rgba(0, 255, 128, 0.8);
+    }
+
+    /* Neon Glow Effects */
+    .glow {
+      text-shadow: 0 0 10px #00ffff;
+    }
+
+    /* Responsive - Stack on mobile */
+    @media (max-width: 768px) {
+      #main-interface {
+        flex-direction: column; /* Stack vertically on mobile */
+        align-items: center;
+      }
+      .controls {
+        width: 100%;
+        flex-direction: row;
+        justify-content: space-between;
+      }
+      .controls .button-group {
+        flex-direction: row;
+        gap: 10px;
+      }
+      .mode-select {
+        flex-direction: row;
+        align-items: center;
+      }
+      #robot-avatar {
+        width: 250px;
+        height: 250px;
+      }
+      .robot-body {
+        font-size: 80px;
+      }
+      .robot-mouth {
+        width: 40px;
+        height: 16px;
+      }
+      .robot-mouth.speaking {
+        height: 24px;
+      }
+      @keyframes lipSync {
+        0% { height: 16px; }
+        100% { height: 32px; }
+      }
+      #chat-container {
+        height: 500px;
+        width: 100%;
+        max-width: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Landing Page -->
+  <div id="landing">
+    <h1 class="glow">Introvert AI</h1>
+    <p>Your futuristic AI companion for interviews and casual chats.</p>
+    <button id="start-app">Start App</button>
+  </div>
+
+  <!-- Main Interface -->
+  <div id="main-interface" class="hidden">
+    <!-- Controls on Left -->
+    <div class="controls">
+      <div class="button-group">
+        <button id="start-chat">Start Chat</button>
+        <button id="close-chat">Close Chat</button>
+        <button id="reset-chat">Reset Chat</button>
+      </div>
+      <div class="mode-select">
+        <label for="mode">Mode:</label>
+        <select id="mode">
+          <option value="companion">Companion</option>
+          <option value="interview">Interview</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Robot Avatar in Center -->
+    <div id="robot-avatar">
+      <div class="robot-body">🤖</div>
+      <div class="robot-mouth"></div>
+    </div>
+
+    <!-- Chat Container on Right -->
+    <div id="chat-container" class="hidden">
+      <div id="chat-messages"></div>
+      <div class="input-area">
+        <input type="text" id="user-input" placeholder="Type your message...">
+        <button id="voice-btn">🎤</button>
+        <button id="send-btn">Send</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const API_KEY = "AIzaSyDMApITnqdlgOT6vDr2L-JRIbHKWTZfR8U"; // Replace with your actual Gemini API key
+
+    // ======= Landing Page =======
+    document.getElementById("start-app").addEventListener("click", () => {
+      document.getElementById("landing").classList.add("hidden");
+      document.getElementById("main-interface").classList.remove("hidden");
+    });
+
+    // ======= Chat Controls =======
+    document.getElementById("start-chat").addEventListener("click", () => {
+      document.getElementById("chat-container").classList.remove("hidden");
+    });
+
+    document.getElementById("close-chat").addEventListener("click", () => {
+      document.getElementById("chat-container").classList.add("hidden");
+    });
+
+    // Reset chat
+    document.getElementById("reset-chat").addEventListener("click", () => {
+      document.getElementById("chat-messages").innerHTML = "";
+    });
+
+    // Send message
+    document.getElementById("send-btn").addEventListener("click", sendMessage);
+    document.getElementById("user-input").addEventListener("keypress", (e) => {
+      if (e.key === "Enter") sendMessage();
+    });
+
+    // Voice input
+    document.getElementById("voice-btn").addEventListener("click", () => {
+      const recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+      recognition.lang = "en-US";
+      recognition.start();
+      recognition.onresult = (event) => {
+        const transcript = event.results[0][0].transcript;
+        document.getElementById("user-input").value = transcript;
+        sendMessage();
+      };
+    });
+
+    // Append message
+    function appendMessage(sender, message) {
+      const chatMessages = document.getElementById("chat-messages");
+      const msg = document.createElement("div");
+      msg.classList.add("message", sender);
+      msg.textContent = message;
+      chatMessages.appendChild(msg);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    // Send message to Gemini
+    async function sendMessage() {
+      const input = document.getElementById("user-input");
+      const userText = input.value.trim();
+      const mode = document.getElementById("mode").value;
+
+      if (!userText) return;
+      appendMessage("user", userText);
+      input.value = "";
+
+      const prompt =
+        mode === "interview"
+          ? `You are an interviewer. Ask or respond like a professional interviewer. User: ${userText}`
+          : `You are a friendly companion. Respond casually. User: ${userText}`;
+
+      try {
+        const response = await fetch(
+          `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${API_KEY}`,
+          {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              contents: [{ parts: [{ text: prompt }] }],
+            }),
+          }
+        );
+
+        const data = await response.json();
+        const botText =
+          data.candidates?.[0]?.content?.parts?.[0]?.text ||
+          "I'm sorry, I didn't get that.";
+        appendMessage("bot", botText);
+        speak(botText);
+      } catch (error) {
+        appendMessage("bot", "⚠️ Network error or Gemini API issue.");
+      }
+    }
+
+    // Text-to-speech with lip-sync animation
+    function speak(text) {
+      const synth = window.speechSynthesis;
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = "en-US";
+      utterance.pitch = 1;
+      utterance.rate = 1;
+
+      const mouth = document.querySelector(".robot-mouth");
+      let lipSyncInterval;
+
+      utterance.onstart = () => {
+        mouth.classList.add("speaking");
+        lipSyncInterval = setInterval(() => {
+          mouth.style.height = Math.random() > 0.5 ? "36px" : "48px"; /* Adjusted */
+        }, 100);
+      };
+
+      utterance.onend = () => {
+        mouth.classList.remove("speaking");
+        mouth.style.height = "24px"; /* Adjusted */
+        clearInterval(lipSyncInterval);
+      };
+
+      synth.speak(utterance);
+    }
+  </script>
+</body>
+</html>
